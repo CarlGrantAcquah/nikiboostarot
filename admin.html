@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard | Niki Boo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { gold: '#D4AF37', darkBg: '#120f18', cardBg: '#1e1a29' }, fontFamily: { sans: ['Poppins', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } }
+    </script>
+</head>
+<body class="bg-darkBg text-gray-200 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Admin Bar -->
+    <div class="bg-cardBg border-b border-gray-800 p-4 flex justify-between items-center">
+        <div class="font-bold text-gold">Admin Dashboard</div>
+        <a href="index.html" class="text-sm text-gray-400 hover:text-white transition">View Live Site &rarr;</a>
+    </div>
+
+    <!-- Admin Form -->
+    <div class="max-w-3xl mx-auto w-full mt-10 p-6 flex-grow">
+        <h1 class="text-3xl font-serif font-bold mb-2 text-white">Generate Extended Video Link</h1>
+        <p class="text-gray-400 text-sm mb-8">Add your private video details here. It will generate a shareable link for your YouTube descriptions and automatically add it to your main website.</p>
+
+        <form onsubmit="event.preventDefault(); fakePublish();" class="bg-cardBg p-8 rounded-xl border border-gray-800 shadow-xl space-y-6">
+            
+            <div>
+                <label class="block text-sm font-semibold text-gray-300 mb-2">Video Title</label>
+                <input type="text" class="w-full bg-darkBg border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-gold" placeholder="e.g. Sagittarius dealing with Aquarius" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-300 mb-2">Unlisted YouTube Link</label>
+                <input type="url" class="w-full bg-darkBg border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-gold" placeholder="https://youtu.be/..." required>
+            </div>
+
+            <div class="pt-6 flex items-center justify-between border-t border-gray-800">
+                <span class="text-sm text-gray-500">Price locked at $8.00</span>
+                <button type="submit" class="bg-gold hover:bg-yellow-500 text-black font-bold py-3 px-8 rounded-lg transition duration-200">
+                    Generate Payment Link
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function fakePublish() {
+            alert("Success! Your shareable link is: nikibootarot.com/extended.html\n\n(It has also been added to your homepage automatically.)");
+            window.location.href = "extended.html"; // Takes her to see the newly created link
+        }
+    </script>
+</body>
+</html>
